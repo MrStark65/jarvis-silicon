@@ -1,0 +1,114 @@
+<!doctype html><meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js"}}</script>
+<script>onerror=(m,f,l)=>fetch('/fail?'+encodeURIComponent(m+' line '+l));onunhandledrejection=e=>fetch('/fail?'+encodeURIComponent(e.reason?.stack||e.reason))</script>
+<script type="module">
+import * as T from 'three';
+import {GLTFLoader} from '/three/examples/jsm/loaders/GLTFLoader.js';
+const loader=new GLTFLoader();
+const [inter,drone,tv]=await Promise.all(['intercom','quadcopter-fixed','smart-tv'].map(async n=>(await loader.loadAsync('/'+n+'.glb')).scene.children[0]));
+const shot=new Image();shot.src='/component-review.png';await shot.decode();
+const canvas=document.createElement('canvas'), c=canvas.getContext('2d',{alpha:false});canvas.width=1920;canvas.height=1080;
+const r=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});
+r.setSize(1260,900);
+const scene=new T.Scene(),cam=new T.PerspectiveCamera(32,1.4,.1,1200);
+scene.add(new T.HemisphereLight(0xeaf5ff,0x757c9b,1.8));
+for(const [p,col,v] of [[[3,6,4],0xfff2dc,2.2],[[-4,2,2],0xb1d8ff,2.5],[[2,3,-4],0xe4edff,3.4]]){
+ const l=new T.DirectionalLight(col,v);l.position.set(...p);scene.add(l)
+}
+const mic=new T.Mesh(new T.CylinderGeometry(1,1,2,48),new T.MeshStandardMaterial({color:0x242731}));
+mic.position.set(-6,-7,11);mic.rotation.x=Math.PI/2;
+const group=new T.Group();group.add(mic);inter.add(group);
+for(const obj of [inter,drone,tv]){
+ obj.traverse(o=>{
+ if(!o.isMesh)return;
+ const m=o.material;
+ o.material=m.emissiveMap?new T.MeshBasicMaterial({map:m.emissiveMap}):new T.MeshPhongMaterial({color:m.color,specular:m.metalness>.6?0xb4b6bc:0x393e4b,shininess:m.metalness>.6?28:50,opacity:m.opacity,transparent:m.transparent,side:T.DoubleSide});
+ if(m.name)o.material.name=m.name;
+ });
+}
+const lines=new T.Group();
+inter.updateMatrixWorld(true);
+inter.traverse(o=>{if(o.isMesh){
+ const wire=new T.LineSegments(new T.EdgesGeometry(o.geometry,14),new T.LineBasicMaterial({color:0x87cffa,transparent:true,opacity:.76}));
+ wire.applyMatrix4(o.matrixWorld);lines.add(wire);
+}});
+const gold='#ffb94b',white='#f6f8fc',mist='#b1c3d6';
+const clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>{x=clamp(x);return x*x*(3-2*x)};
+function text(s,x,y,size,fill=white,bold=500,font='Helvetica Neue',align='left'){
+ c.font=bold+' '+size+'px "'+font+'",Arial';c.textAlign=align;c.fillStyle=fill;c.fillText(s,x,y)
+}
+const mono=(s,x,y,size=22,color=mist,align='left')=>text(s,x,y,size,color,500,'Menlo',align);
+function rule(x,y,X,Y,col,w=1){c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.stroke()}
+function rect(x,y,w,h,r,fill){c.fillStyle=fill;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()}
+function mark(x,y,k){
+ c.save();c.translate(x,y);c.scale(k,k);
+ for(let j=0;j<3;j++){c.beginPath();c.moveTo(-27,12*j);c.lineTo(0,12*j+14);c.lineTo(27,12*j);c.strokeStyle=gold;c.lineWidth=6;c.stroke()}
+ rule(-28,0,0,-14,gold,6);rule(0,-14,28,0,gold,6);c.restore()
+}
+function model(obj,x,y,w,dist,yaw,pitch,roll=0){
+ obj.rotation.set(pitch,yaw,roll,'YXZ');scene.add(obj);cam.position.set(0,0,dist);cam.lookAt(0,0,0);r.render(scene,cam);
+ c.drawImage(r.domElement,x-w/2,y-w/2.8,w,w/1.4);scene.remove(obj)
+}
+function pose(amount){
+ const offsets=[[0,0,-16],[0,6,17],[-11,-3,19],[0,-6,20],[11,-3,19],[31,-12,18],[-4,-9,20]];
+ inter.children.forEach((o,i)=>o.position.set(...offsets[i]).multiplyScalar(amount));
+}
+const sections=['JARVIS SILICON','DESIGN BRIEF','PARTS VIEW','AI REVIEW','SOLID CHECK','JARVIS SILICON'];
+const bg=c.createRadialGradient(1320,510,0,1280,520,1300);bg.addColorStop(0,'#243751');bg.addColorStop(.53,'#101c2b');bg.addColorStop(1,'#070c13');
+function frame(t){
+ const i=Math.floor(t/5),s=t-i*5,p=s/5;
+ c.fillStyle=bg;c.fillRect(0,0,1920,1080);
+ for(let a=800;a<1900;a+=40)for(let b=160;b<940;b+=40){c.fillStyle='rgba(145,193,250,.13)';c.fillRect(a,b,2,2)}
+ mark(125,78,.84);text('Jarvis',172,98,37,white,700);text('Silicon',281,98,37,gold,500);
+ mono('0'+(i+1)+'  /  06     '+sections[i],1810,95,22,mist,'right');
+ rule(106,142,1814,142,'#364557');rule(106,954,1814,954,'#364557');
+ for(let a=0;a<6;a++){let x=106+a*286;rect(x,999,267,4,2,'#344455');const k=clamp(t/5-a);if(k>0)rect(x,999,267*k,4,2,gold)}
+ function copy(k,title,body){
+ c.save();const f=ease(s/.5);c.globalAlpha=f;c.translate(0,30*(1-f));mono(k,108,322,24,gold);
+ title.forEach((str,j)=>text(str,104,443+97*j,86,white,700));
+ body.forEach((str,j)=>text(str,109,631+j*51,36,mist,400));c.restore()
+ }
+ pose(0);group.visible=i>2;
+ if(i===0){
+ model(drone,1315,546,1220,175-9*p,-.7+1.23*p,.66+.11*p,-.08);
+ copy('AI-ASSISTED PRODUCT DESIGN',['From words','to 3D.'],['Describe a device. Explore its parts.','Check how they fit together.']);
+ mono('QUADCOPTER   /   13 GROUPS',1310,898,20,mist,'center')
+ }else if(i===1){
+ model(inter,1350,536,1090,122-9*ease(p),-.72+.98*p,.18);
+ mono('02    /    OFFLINE QWEN',108,315,24,gold);text('The brief',104,431,88,white,700);
+ const prompt=['Build a video intercom with','a touchscreen, camera, button,','speaker, battery and microphone.'];
+ let n=Math.floor(s*30);
+ prompt.forEach((line,j)=>{let str=line.slice(0,Math.max(0,n));text(str,110,537+j*55,38,white);
+ if(n>=0&&n<line.length)rect(115+c.measureText(str).width,503+j*55,3,43,0,gold);n-=line.length});
+ if(s>3.3){c.globalAlpha=ease((s-3.3)/.5);mono('FIRST DRAFT   /   6 GROUPS',110,768,24,gold);c.globalAlpha=1}
+ }else if(i===2){
+ const u=ease(s/2.1)*(1-ease((s-3.6)/1.4));pose(u);
+ model(inter,1340,549,1160,125+59*u,-.26-.63*ease(p),.2+.18*u);
+ copy('03    /    EDITABLE GEOMETRY',['Inside the','assembly.'],['The screen, housing and controls','can be edited separately.']);
+ mono('EXPLODED VIEW',1335,897,20,mist,'center')
+ }else if(i===3){
+ copy('04    /    COMPONENT DISCOVERY',['One part','was missing.'],['Qwen spotted the microphone.','Jarvis found room on the front.']);
+ const w=925+68*ease(p),h=w*1013/1400,x=1325-w/2,y=552-h/2;
+ rect(x-2,y-2,w+4,h+4,18,'#50627a');c.save();c.beginPath();c.roundRect(x,y,w,h,16);c.clip();c.drawImage(shot,x,y,w,h);c.restore();
+ const mx=x+w*.553,my=y+h*.824;
+ c.globalAlpha=ease((s-.7)/.5);c.strokeStyle=gold;c.lineWidth=4;c.beginPath();c.arc(mx,my,22+4*Math.sin(s*4),0,Math.PI*2);c.stroke();
+ rule(mx-25,my,mx-72,my,gold,3);rect(mx-309,my-28,239,55,9,gold);mono('MICROPHONE',mx-190,my+8,25,'#101723','center');c.globalAlpha=1;
+ }else if(i===4){
+ const yaw=-.68+1.22*p;model(lines,1340,535,1140,122,yaw,.2);
+ copy('05    /    CADQUERY',['Check the','fit.'],['24 valid solids. No intersections','between groups in this example.']);
+ mono('NOMINAL GEOMETRY   /   1 MM PER UNIT',108,820,22,gold);
+ }else{
+ model(tv,1340,538,1140,214-20*p,-.52+.76*p,.1);
+ copy('06    /    EXPORT',['Jarvis','Silicon'],['Save the visual model as GLB.','Export supported solids as STEP.']);
+ mono('SMART TV   /   10 GROUPS',1340,898,20,mist,'center');
+ mono('CONCEPT MODELS   /   ENGINEERING REVIEW REQUIRED',108,816,19,gold)
+ }
+ const fade=Math.min(ease(s/.23),ease((5-s)/(i===5?.65:.21)));c.fillStyle='rgba(6,10,17,'+(1-fade)+')';c.fillRect(0,0,1920,1080)
+}
+const preview=location.search.length>0;
+for(const k of preview?[64,214,300,428,540,664]:Array.from({length:720},(_,j)=>j)){
+ frame(k/24);const blob=await new Promise(ok=>canvas.toBlob(ok,'image/jpeg',.94));
+ await fetch('/frame/'+k,{method:'POST',body:blob});
+}
+await fetch('/done');
+</script>

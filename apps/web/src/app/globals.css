@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+:root {
+  --background: #08090c;
+  --foreground: #e8e6e3;
+  --panel: #0e1016;
+  --panel-border: #1e2230;
+  --accent: #e8a838;
+  --accent-dim: #b8832a;
+  --viewport: #060608;
+  --muted: #6b7280;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* EDA / Blender-style viewport chrome */
+.eda-panel {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+}
+
+.eda-viewport {
+  background: var(--viewport);
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(232, 168, 56, 0.04) 0%, transparent 55%);
+}
+
+.eda-tab-active {
+  background: rgba(232, 168, 56, 0.12);
+  border-color: rgba(232, 168, 56, 0.45);
+  color: var(--accent);
+}
+
+.eda-btn-primary {
+  background: linear-gradient(180deg, #f0b840 0%, #c8922a 100%);
+  color: #0a0a0c;
+  font-weight: 600;
+}
+
+.eda-timeline-track {
+  background: linear-gradient(90deg, #1a1d28 0%, #12141c 100%);
+}
+
+.react-flow__controls button {
+  background: #18181b !important;
+  border-color: #3f3f46 !important;
+  color: #a1a1aa !important;
+}
+.react-flow__controls button:hover {
+  background: #27272a !important;
+}
+
+/* Jarvis Silicon workspace */
+:root {
+  --background: #090e15;
+  --panel: #101822;
+  --panel-border: #263243;
+  --accent: #ffb74a;
+  --foreground: #eff3f7;
+  --muted: #96a8ba;
+  --color-amber-400: #ffb74a;
+  --color-amber-300: #ffcb7c;
+}
+body {font-family:var(--font-geist-sans),system-ui,sans-serif;background:radial-gradient(ellipse at 77% 18%,#12253477,transparent 58%),var(--background)}
+button:not(:disabled),summary,select {cursor:pointer}
+:focus-visible {outline:2px solid var(--accent); outline-offset:3px}
+.js-bar {position:sticky;top:0;z-index:50;background:#090e15f5;border-bottom:1px solid #263243;backdrop-filter:blur(18px)}
+.js-nav {display:grid;grid-template-columns:1fr auto 1fr;align-items:center;max-width:1660px;margin:auto;min-height:74px;padding:0 3vw}
+.js-brand,.js-tools,.js-nav nav,.js-nav nav a,.js-dialog a {display:flex;align-items:center;gap:9px}
+.js-brand {justify-self:start;letter-spacing:-.045em;font-size:20px;font-weight:650}
+.js-brand b {font-weight:450;color:#ffbd5b}
+.js-tools,.js-nav nav a {font-size:14px;font-weight:500;color:#abbaCA;border-radius:9px;padding:10px 16px}
+.js-tools {justify-self:end;border:1px solid var(--panel-border)}
+.js-nav nav {gap:4px}
+.js-nav nav a:hover,.js-tools:hover,.js-dialog a:hover,.js-export button:hover {color:white;background:#1c2836}
+.js-nav nav a[aria-current],.js-studio button[aria-pressed=true],.js-dialog a[aria-current] {background:#ffb74a16;color:#ffc473;box-shadow:inset 0 0 0 1px #ffb74a30}
+.js-dialog {margin:auto;width:min(92vw,550px);border-radius:18px;border:1px solid #364656;color:inherit;background:#0f1721;box-shadow:0 30px 90px #0009}
+.js-dialog::backdrop {background:#02060bc9;backdrop-filter:blur(6px)}
+.js-dialog a {padding:16px 12px;gap:12px;border-radius:10px;background:#17202c;font-size:15px}
+.js-dialog a svg,.js-draft svg {color:var(--accent)}
+.js-dialog small {display:block;color:#a3b3c7;margin-top:3px}
+.js-launch {display:grid;grid-template-columns:1.28fr 1fr;align-items:center;gap:5%;min-height:62vh}
+.js-launch.compact {display:block;min-height:auto}
+.js-caption {display:flex;align-items:center;gap:12px;font:12px var(--font-geist-mono),monospace;text-transform:uppercase;letter-spacing:.14em;color:#ffbf65}
+.js-caption:before {content:"";height:2px;width:30px;background:currentColor}
+.js-launch h1 {font-size:clamp(42px,5.1vw,72px);font-weight:560;letter-spacing:-.06em;line-height:1.02;text-wrap:balance;margin:22px 0 32px}
+.js-input {border-radius:18px;border:1px solid #364455;padding:16px;background:linear-gradient(135deg,#16212d,#101721);box-shadow:0 14px 42px #0003}
+.js-input:focus-within {border-color:#ce944f}
+.js-input textarea {width:100%;resize:vertical;background:none;font-size:17px;outline:none;padding:4px;color:white}
+.js-input textarea::placeholder {color:#8696a9}
+.js-input select {background:#0c141e;color:#ced9e4;border:1px solid #304054}
+.js-input button {background:#ffb74a;color:#211504;opacity:1}
+.js-input button:disabled {background:#384455;color:#c6d0db}
+.js-examples {display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.js-examples button {border:1px solid #293544;border-radius:30px;padding:6px 12px;font-size:13px;color:#b7c5d6}
+.js-examples button:hover {border-color:#d6a55f;color:white}
+.js-plate {width:100%;filter:drop-shadow(0 24px 22px #0006)}
+.compact h1 {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;margin:0}
+.compact .js-examples {margin-top:10px}
+.compact .js-caption {margin-bottom:14px}
+.js-studio .js-draft {border:1px solid #293544;border-radius:12px;background:#101822}
+.js-draft summary {display:flex;align-items:center;gap:10px;padding:14px;font-size:14px}
+.js-draft summary span {margin-left:auto;color:#adbace;font-size:12px}
+.js-draft summary:after {content:"+";font-size:18px}
+.js-draft[open] summary:after {content:"−"}
+.js-export {position:relative}
+.js-export>div {position:absolute;z-index:15;right:0;top:calc(100% + 6px);background:#131d28;box-shadow:0 16px 30px #0008;border:1px solid #384758;padding:6px;border-radius:10px}
+.js-export button {display:block;text-align:left;width:100%;border:0}
+.eda-btn-primary {background:var(--accent)}
+@media(max-width:800px){
+  .js-nav {grid-template-columns:1fr auto;padding:10px 14px;row-gap:10px}
+  .js-nav nav {grid-row:2;grid-column:1/-1;justify-content:center}
+  .js-nav nav a {flex:1;justify-content:center;font-size:13px;gap:6px;white-space:nowrap;padding:9px 5px}
+  .js-tools {padding:7px 12px}
+  .js-launch {display:block;min-height:auto}
+  .js-plate {max-width:340px;margin:28px auto 0}
+  .js-input select,.js-input button {flex:1;white-space:nowrap}
+  .js-input {padding:12px}
+  .js-input button {padding:12px}
+  .js-studio .js-draft select {margin:8px 0 0}
+}

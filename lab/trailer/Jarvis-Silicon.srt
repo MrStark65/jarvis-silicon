@@ -1,0 +1,118 @@
+1
+00:00:00,592 --> 00:00:02,520
+How do you design a chip
+
+2
+00:00:02,520 --> 00:00:05,181
+that can recognize an object on battery power?
+
+3
+00:00:06,217 --> 00:00:08,480
+Introducing Jarvis Silicon.
+
+4
+00:00:08,480 --> 00:00:11,699
+An AI workspace for exploring chip designs.
+
+5
+00:00:12,628 --> 00:00:13,879
+Start with a brief.
+
+6
+00:00:13,879 --> 00:00:17,131
+A camera chip for a drone, with a tight power
+budget.
+
+7
+00:00:18,396 --> 00:00:20,040
+Jarvis proposes an architecture.
+
+8
+00:00:20,040 --> 00:00:23,452
+Follow each frame from the camera, through
+memory, to the neural processor.
+
+9
+00:00:24,165 --> 00:00:26,300
+How do existing chips handle data?
+
+10
+00:00:26,300 --> 00:00:29,771
+Open Research to explore real components and
+their sources.
+
+11
+00:00:30,504 --> 00:00:33,220
+Select a block. Ask how to save power,
+
+12
+00:00:33,220 --> 00:00:35,303
+and see what that change might cost.
+
+13
+00:00:36,160 --> 00:00:38,820
+Now open the package in 3D Studio.
+
+14
+00:00:38,820 --> 00:00:41,778
+Each layer has its own position, dimensions,
+and material.
+
+15
+00:00:42,365 --> 00:00:45,400
+Underneath, 324 solder balls
+
+16
+00:00:45,400 --> 00:00:47,495
+connect the package to the board.
+
+17
+00:00:48,748 --> 00:00:50,590
+Above the substrate, tiny bumps
+
+18
+00:00:50,590 --> 00:00:52,966
+carry signals to the silicon die.
+
+19
+00:00:54,753 --> 00:00:56,950
+A thin thermal layer moves heat
+
+20
+00:00:56,950 --> 00:00:58,959
+from the die into the copper lid.
+
+21
+00:01:00,150 --> 00:01:02,730
+You can also test individual logic.
+
+22
+00:01:02,730 --> 00:01:05,792
+This eight-bit counter passed a five-step
+verification check.
+
+23
+00:01:06,150 --> 00:01:08,990
+Already have a layout? Import the masks,
+
+24
+00:01:08,990 --> 00:01:11,791
+load the process stack, and inspect a cross
+section.
+
+25
+00:01:12,217 --> 00:01:14,180
+Save your editable design.
+
+26
+00:01:14,180 --> 00:01:17,699
+Export a 3D mesh, or take the package into
+CAD.
+
+27
+00:01:19,038 --> 00:01:20,410
+Jarvis Silicon.
+
+28
+00:01:20,410 --> 00:01:22,566
+Explore the design before you build it.

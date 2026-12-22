@@ -1,0 +1,62 @@
+1
+00:00:02,180 --> 00:00:06,900
+What if you could start designing a
+chip with just one sentence?
+
+2
+00:00:07,800 --> 00:00:10,050
+Meet Jarvis Silicon.
+
+3
+00:00:10,320 --> 00:00:14,050
+Imagine a drone that can recognize
+objects on its own.
+
+4
+00:00:14,400 --> 00:00:17,820
+Describe the task. Set a power
+budget.
+
+5
+00:00:18,140 --> 00:00:20,100
+Jarvis proposes an architecture.
+
+6
+00:00:20,220 --> 00:00:22,440
+Follow the data from camera to
+processor.
+
+7
+00:00:22,640 --> 00:00:26,750
+Select a block. Explore ways to save
+power, and see the trade-offs.
+
+8
+00:00:27,260 --> 00:00:31,080
+Compare your approach with existing
+chips in Research.
+
+9
+00:00:31,760 --> 00:00:35,850
+Then open 3D Studio, and pull the
+package apart.
+
+10
+00:00:36,080 --> 00:00:40,220
+Inspect the silicon die. Adjust the
+layers around it.
+
+11
+00:00:40,540 --> 00:00:44,880
+Test a counter in Verilog, or
+explore an imported layout.
+
+12
+00:00:45,180 --> 00:00:49,180
+Save the design. Export a 3D model,
+or a CAD file.
+
+13
+00:00:49,850 --> 00:00:53,540
+Jarvis Silicon. Start with a
+sentence.

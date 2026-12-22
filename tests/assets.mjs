@@ -1,0 +1,21 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {storeAsset,preferMesh,reuseAssets} from "../apps/web/src/lib/component-assets.ts";
+test("the library only reapplies explicit name preferences to fresh blocks",()=>{
+  const data=new Map();
+  globalThis.localStorage={setItem:(k,v)=>data.set(k,v),getItem:k=>data.get(k)};
+  const item={name:"Motor",id:"a".repeat(64),faces:123,engine:"mini",watertight:true,shells:1};
+  const pieces=[{shape:"cylinder",finish:"steel",center:[0,0,0],size:[1,2,1],rotation:[0,0,0]}];
+  const report={layout:"assembly-v1",device:true,blocks:[{name:"motor",pieces},{name:"motor",pieces,origin:"User edited"},{name:"motor controller",pieces}]};
+  storeAsset(item);
+  assert.equal(reuseAssets(report),report);
+  preferMesh("Motor",item.id);
+  const saved=reuseAssets(report);
+  assert.deepEqual(saved.blocks[0].asset,item);
+  assert.deepEqual(saved.blocks[0].basePieces,pieces);
+  assert.equal(saved.blocks[1].asset,undefined);
+  assert.equal(saved.blocks[2].asset,undefined);
+  preferMesh("motor");
+  assert.equal(reuseAssets(report),report);
+  delete globalThis.localStorage;
+});
